@@ -6,7 +6,7 @@ function Base.eltype(::AbstractICNF{T}) where {T <: AbstractFloat}
     return T
 end
 
-function n_augments(::AbstractICNF, ::Mode)
+function n_augments_model(::AbstractICNF, ::Mode)
     return 0
 end
 
@@ -144,11 +144,11 @@ function inference_sol(
     mode::Mode,
     prob::SciMLBase.AbstractODEProblem{<:AbstractVector{<:Real}, NTuple{2, T}, INPLACE},
 ) where {T <: AbstractFloat, INPLACE}
-    n_aug = n_augments(icnf, mode)
+    n_aug_model = n_augments_model(icnf, mode)
     fsol = base_sol(icnf, prob)
-    z = fsol[begin:(end - n_aug - 1)]
-    Δlogp = fsol[(end - n_aug)]
-    augs = fsol[(end - n_aug + 1):end]
+    z = fsol[begin:(end - n_aug_model - 1)]
+    Δlogp = fsol[(end - n_aug_model)]
+    augs = fsol[(end - n_aug_model + 1):end]
     logpz = oftype(Δlogp, Distributions.logpdf(icnf.basedist, z))
     logp̂x = logpz - Δlogp
     Ȧ = reg_z_aug(icnf, mode, z)
@@ -160,11 +160,11 @@ function inference_sol(
     mode::Mode,
     prob::SciMLBase.AbstractODEProblem{<:AbstractMatrix{<:Real}, NTuple{2, T}, INPLACE},
 ) where {T <: AbstractFloat, INPLACE}
-    n_aug = n_augments(icnf, mode)
+    n_aug_model = n_augments_model(icnf, mode)
     fsol = base_sol(icnf, prob)
-    z = fsol[begin:(end - n_aug - 1), :]
-    Δlogp = fsol[(end - n_aug), :]
-    augs = fsol[(end - n_aug + 1):end, :]
+    z = fsol[begin:(end - n_aug_model - 1), :]
+    Δlogp = fsol[(end - n_aug_model), :]
+    augs = fsol[(end - n_aug_model + 1):end, :]
     logpz = oftype(Δlogp, Distributions.logpdf(icnf.basedist, z))
     logp̂x = logpz - Δlogp
     Ȧ = permutedims(reg_z_aug(icnf, mode, z))
@@ -176,10 +176,10 @@ function generate_sol(
     mode::Mode,
     prob::SciMLBase.AbstractODEProblem{<:AbstractVector{<:Real}, NTuple{2, T}, INPLACE},
 ) where {T <: AbstractFloat, INPLACE}
-    n_aug = n_augments(icnf, mode)
+    n_aug_model = n_augments_model(icnf, mode)
     n_aug_input = n_augments_input(icnf)
     fsol = base_sol(icnf, prob)
-    return fsol[begin:(end - n_aug_input - n_aug - 1)]
+    return fsol[begin:(end - n_aug_input - n_aug_model - 1)]
 end
 
 function generate_sol(
@@ -187,10 +187,10 @@ function generate_sol(
     mode::Mode,
     prob::SciMLBase.AbstractODEProblem{<:AbstractMatrix{<:Real}, NTuple{2, T}, INPLACE},
 ) where {T <: AbstractFloat, INPLACE}
-    n_aug = n_augments(icnf, mode)
+    n_aug_model = n_augments_model(icnf, mode)
     n_aug_input = n_augments_input(icnf)
     fsol = base_sol(icnf, prob)
-    return fsol[begin:(end - n_aug_input - n_aug - 1), :]
+    return fsol[begin:(end - n_aug_input - n_aug_model - 1), :]
 end
 
 function inference_prob(
@@ -200,9 +200,9 @@ function inference_prob(
     ps::Any,
     st::NamedTuple,
 ) where {T <: AbstractFloat, INPLACE}
-    n_aug = n_augments(icnf, mode)
+    n_aug_model = n_augments_model(icnf, mode)
     n_aug_input = n_augments_input(icnf)
-    zrs = similar(xs, n_aug_input + n_aug + 1)
+    zrs = similar(xs, n_aug_input + n_aug_model + 1)
     ChainRulesCore.@ignore_derivatives fill!(zrs, zero(T))
     ϵ = base_AT(icnf, icnf.nvariables + n_aug_input)
     ChainRulesCore.@ignore_derivatives Random.rand!(icnf.rng, icnf.epsdist, ϵ)
@@ -226,9 +226,9 @@ function inference_prob(
     ps::Any,
     st::NamedTuple,
 ) where {T <: AbstractFloat, INPLACE}
-    n_aug = n_augments(icnf, mode)
+    n_aug_model = n_augments_model(icnf, mode)
     n_aug_input = n_augments_input(icnf)
-    zrs = similar(xs, n_aug_input + n_aug + 1)
+    zrs = similar(xs, n_aug_input + n_aug_model + 1)
     ChainRulesCore.@ignore_derivatives fill!(zrs, zero(T))
     ϵ = base_AT(icnf, icnf.nvariables + n_aug_input)
     ChainRulesCore.@ignore_derivatives Random.rand!(icnf.rng, icnf.epsdist, ϵ)
@@ -251,9 +251,9 @@ function inference_prob(
     ps::Any,
     st::NamedTuple,
 ) where {T <: AbstractFloat, INPLACE}
-    n_aug = n_augments(icnf, mode)
+    n_aug_model = n_augments_model(icnf, mode)
     n_aug_input = n_augments_input(icnf)
-    zrs = similar(xs, n_aug_input + n_aug + 1, size(xs, 2))
+    zrs = similar(xs, n_aug_input + n_aug_model + 1, size(xs, 2))
     ChainRulesCore.@ignore_derivatives fill!(zrs, zero(T))
     ϵ = base_AT(icnf, icnf.nvariables + n_aug_input, size(xs, 2))
     ChainRulesCore.@ignore_derivatives Random.rand!(icnf.rng, icnf.epsdist, ϵ)
@@ -277,9 +277,9 @@ function inference_prob(
     ps::Any,
     st::NamedTuple,
 ) where {T <: AbstractFloat, INPLACE}
-    n_aug = n_augments(icnf, mode)
+    n_aug_model = n_augments_model(icnf, mode)
     n_aug_input = n_augments_input(icnf)
-    zrs = similar(xs, n_aug_input + n_aug + 1, size(xs, 2))
+    zrs = similar(xs, n_aug_input + n_aug_model + 1, size(xs, 2))
     ChainRulesCore.@ignore_derivatives fill!(zrs, zero(T))
     ϵ = base_AT(icnf, icnf.nvariables + n_aug_input, size(xs, 2))
     ChainRulesCore.@ignore_derivatives Random.rand!(icnf.rng, icnf.epsdist, ϵ)
@@ -301,11 +301,11 @@ function generate_prob(
     ps::Any,
     st::NamedTuple,
 ) where {T <: AbstractFloat, INPLACE}
-    n_aug = n_augments(icnf, mode)
+    n_aug_model = n_augments_model(icnf, mode)
     n_aug_input = n_augments_input(icnf)
     new_xs = base_AT(icnf, icnf.nvariables + n_aug_input)
     ChainRulesCore.@ignore_derivatives Random.rand!(icnf.rng, icnf.basedist, new_xs)
-    zrs = similar(new_xs, n_aug + 1)
+    zrs = similar(new_xs, n_aug_model + 1)
     ChainRulesCore.@ignore_derivatives fill!(zrs, zero(T))
     ϵ = base_AT(icnf, icnf.nvariables + n_aug_input)
     ChainRulesCore.@ignore_derivatives Random.rand!(icnf.rng, icnf.epsdist, ϵ)
@@ -328,11 +328,11 @@ function generate_prob(
     ps::Any,
     st::NamedTuple,
 ) where {T <: AbstractFloat, INPLACE}
-    n_aug = n_augments(icnf, mode)
+    n_aug_model = n_augments_model(icnf, mode)
     n_aug_input = n_augments_input(icnf)
     new_xs = base_AT(icnf, icnf.nvariables + n_aug_input)
     ChainRulesCore.@ignore_derivatives Random.rand!(icnf.rng, icnf.basedist, new_xs)
-    zrs = similar(new_xs, n_aug + 1)
+    zrs = similar(new_xs, n_aug_model + 1)
     ChainRulesCore.@ignore_derivatives fill!(zrs, zero(T))
     ϵ = base_AT(icnf, icnf.nvariables + n_aug_input)
     ChainRulesCore.@ignore_derivatives Random.rand!(icnf.rng, icnf.epsdist, ϵ)
@@ -355,11 +355,11 @@ function generate_prob(
     st::NamedTuple,
     n::Int,
 ) where {T <: AbstractFloat, INPLACE}
-    n_aug = n_augments(icnf, mode)
+    n_aug_model = n_augments_model(icnf, mode)
     n_aug_input = n_augments_input(icnf)
     new_xs = base_AT(icnf, icnf.nvariables + n_aug_input, n)
     ChainRulesCore.@ignore_derivatives Random.rand!(icnf.rng, icnf.basedist, new_xs)
-    zrs = similar(new_xs, n_aug + 1, n)
+    zrs = similar(new_xs, n_aug_model + 1, n)
     ChainRulesCore.@ignore_derivatives fill!(zrs, zero(T))
     ϵ = base_AT(icnf, icnf.nvariables + n_aug_input, n)
     ChainRulesCore.@ignore_derivatives Random.rand!(icnf.rng, icnf.epsdist, ϵ)
@@ -383,11 +383,11 @@ function generate_prob(
     st::NamedTuple,
     n::Int,
 ) where {T <: AbstractFloat, INPLACE}
-    n_aug = n_augments(icnf, mode)
+    n_aug_model = n_augments_model(icnf, mode)
     n_aug_input = n_augments_input(icnf)
     new_xs = base_AT(icnf, icnf.nvariables + n_aug_input, n)
     ChainRulesCore.@ignore_derivatives Random.rand!(icnf.rng, icnf.basedist, new_xs)
-    zrs = similar(new_xs, n_aug + 1, n)
+    zrs = similar(new_xs, n_aug_model + 1, n)
     ChainRulesCore.@ignore_derivatives fill!(zrs, zero(T))
     ϵ = base_AT(icnf, icnf.nvariables + n_aug_input, n)
     ChainRulesCore.@ignore_derivatives Random.rand!(icnf.rng, icnf.epsdist, ϵ)
