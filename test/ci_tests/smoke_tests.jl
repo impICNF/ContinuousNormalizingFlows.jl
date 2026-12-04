@@ -65,6 +65,7 @@ let ndata = 4, ndimensions = 2, α = 2, β = 4
             r2 = icnf.device(r2)
             ps = icnf.device(ps)
             st = icnf.device(st)
+            st = Ref(st)
 
             if conditioned
                 Test.@test !isnothing(
@@ -83,7 +84,7 @@ let ndata = 4, ndimensions = 2, α = 2, β = 4
                 Test.@test !isnothing(
                     ContinuousNormalizingFlows.loss(icnf, omode, r, r2, ps, st),
                 )
-                Test.@test !isnothing(icnf((r, r2), ps, st))
+                Test.@test !isnothing(icnf((r, r2), ps, st[]))
 
                 diff_loss = function (x::Any)
                     return ContinuousNormalizingFlows.loss(icnf, omode, r, r2, x, st)
@@ -108,7 +109,7 @@ let ndata = 4, ndimensions = 2, α = 2, β = 4
                 Test.@test !isnothing(
                     ContinuousNormalizingFlows.loss(icnf, omode, r, ps, st),
                 )
-                Test.@test !isnothing(icnf(r, ps, st))
+                Test.@test !isnothing(icnf(r, ps, st[]))
 
                 diff_loss = function (x::Any)
                     return ContinuousNormalizingFlows.loss(icnf, omode, r, x, st)
@@ -119,9 +120,9 @@ let ndata = 4, ndimensions = 2, α = 2, β = 4
             end
 
             if conditioned
-                d = ContinuousNormalizingFlows.CondICNFDist(icnf, omode, r2, ps, st)
+                d = ContinuousNormalizingFlows.CondICNFDist(icnf, omode, r2, ps, st[])
             else
-                d = ContinuousNormalizingFlows.ICNFDist(icnf, omode, ps, st)
+                d = ContinuousNormalizingFlows.ICNFDist(icnf, omode, ps, st[])
             end
 
             Test.@test !isnothing(Distributions.logpdf(d, r))

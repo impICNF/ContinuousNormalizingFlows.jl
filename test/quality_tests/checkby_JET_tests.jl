@@ -67,6 +67,7 @@ let ndata = 4, ndimensions = 2, α = 2, β = 4
             r2 = icnf.device(r2)
             ps = icnf.device(ps)
             st = icnf.device(st)
+            st = Ref(st)
 
             if conditioned
                 ContinuousNormalizingFlows.loss(icnf, omode, r, r2, ps, st)
