@@ -39,6 +39,7 @@ function MLJModelInterface.fit(model::ICNFModel, verbosity, X)
     st = model.icnf.device(eltype_adaptor(st))
     data = make_dataloader(model.icnf, model.batchsize, (x,))
     data = model.icnf.device(data)
+    st = Ref(st)
     optprob = SciMLBase.OptimizationProblem{true}(
         SciMLBase.OptimizationFunction{true}(
             make_opt_loss(model.icnf, TrainMode{true}(), st, model.loss),
@@ -51,7 +52,7 @@ function MLJModelInterface.fit(model::ICNFModel, verbosity, X)
     res = SciMLBase.solve(optprob; model.sol_kwargs...)
     ps .= res.u
 
-    fitresult = (ps, st)
+    fitresult = (ps, st[])
     cache = nothing
     report = (stats = res.stats,)
     return (fitresult, cache, report)
@@ -63,7 +64,8 @@ function MLJModelInterface.transform(model::ICNFModel, fitresult, Xnew)
     xnew = model.icnf.device(eltype_adaptor(xnew))
     (ps, st) = fitresult
 
-    logp̂x = get_logp̂x(model.icnf, xnew, ps, st)
+    logp̂x = get_logp̂x(model.icnf, xnew, ps, Ref(st))
+
     return DataFrames.DataFrame(; px = exp.(logp̂x))
 end
 
