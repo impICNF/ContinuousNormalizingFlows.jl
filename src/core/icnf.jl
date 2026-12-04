@@ -242,7 +242,7 @@ function augmented_f(
     icnf::ICNF{T, <:DIVectorMode, false},
     mode::TestMode,
     nn::LuxCore.AbstractLuxLayer,
-    st::Ref,
+    st::Ref{<:NamedTuple},
     ϵ::AbstractVector{T},
 ) where {T <: AbstractFloat}
     n_aug_model = n_augments_model(icnf, mode)
@@ -265,7 +265,7 @@ function augmented_f(
     icnf::ICNF{T, <:DIVectorMode, true},
     mode::TestMode,
     nn::LuxCore.AbstractLuxLayer,
-    st::Ref,
+    st::Ref{<:NamedTuple},
     ϵ::AbstractVector{T},
 ) where {T <: AbstractFloat}
     n_aug_model = n_augments_model(icnf, mode)
@@ -288,7 +288,7 @@ function augmented_f(
     icnf::ICNF{T, <:MatrixMode, false},
     mode::TestMode,
     nn::LuxCore.AbstractLuxLayer,
-    st::Ref,
+    st::Ref{<:NamedTuple},
     ϵ::AbstractMatrix{T},
 ) where {T <: AbstractFloat}
     n_aug_model = n_augments_model(icnf, mode)
@@ -311,7 +311,7 @@ function augmented_f(
     icnf::ICNF{T, <:MatrixMode, true},
     mode::TestMode,
     nn::LuxCore.AbstractLuxLayer,
-    st::Ref,
+    st::Ref{<:NamedTuple},
     ϵ::AbstractMatrix{T},
 ) where {T <: AbstractFloat}
     n_aug_model = n_augments_model(icnf, mode)
@@ -334,7 +334,7 @@ function augmented_f(
     icnf::ICNF{T, <:DIVecJacVectorMode, false},
     mode::TrainMode,
     nn::LuxCore.AbstractLuxLayer,
-    st::Ref,
+    st::Ref{<:NamedTuple},
     ϵ::AbstractVector{T},
 ) where {T <: AbstractFloat}
     n_aug_model = n_augments_model(icnf, mode)
@@ -357,7 +357,7 @@ function augmented_f(
     icnf::ICNF{T, <:DIVecJacVectorMode, true},
     mode::TrainMode,
     nn::LuxCore.AbstractLuxLayer,
-    st::Ref,
+    st::Ref{<:NamedTuple},
     ϵ::AbstractVector{T},
 ) where {T <: AbstractFloat}
     n_aug_model = n_augments_model(icnf, mode)
@@ -380,7 +380,7 @@ function augmented_f(
     icnf::ICNF{T, <:DIJacVecVectorMode, false},
     mode::TrainMode,
     nn::LuxCore.AbstractLuxLayer,
-    st::Ref,
+    st::Ref{<:NamedTuple},
     ϵ::AbstractVector{T},
 ) where {T <: AbstractFloat}
     n_aug_model = n_augments_model(icnf, mode)
@@ -403,7 +403,7 @@ function augmented_f(
     icnf::ICNF{T, <:DIJacVecVectorMode, true},
     mode::TrainMode,
     nn::LuxCore.AbstractLuxLayer,
-    st::Ref,
+    st::Ref{<:NamedTuple},
     ϵ::AbstractVector{T},
 ) where {T <: AbstractFloat}
     n_aug_model = n_augments_model(icnf, mode)
@@ -426,7 +426,7 @@ function augmented_f(
     icnf::ICNF{T, <:DIVecJacMatrixMode, false},
     mode::TrainMode,
     nn::LuxCore.AbstractLuxLayer,
-    st::Ref,
+    st::Ref{<:NamedTuple},
     ϵ::AbstractMatrix{T},
 ) where {T <: AbstractFloat}
     n_aug_model = n_augments_model(icnf, mode)
@@ -449,7 +449,7 @@ function augmented_f(
     icnf::ICNF{T, <:DIVecJacMatrixMode, true},
     mode::TrainMode,
     nn::LuxCore.AbstractLuxLayer,
-    st::Ref,
+    st::Ref{<:NamedTuple},
     ϵ::AbstractMatrix{T},
 ) where {T <: AbstractFloat}
     n_aug_model = n_augments_model(icnf, mode)
@@ -472,7 +472,7 @@ function augmented_f(
     icnf::ICNF{T, <:DIJacVecMatrixMode, false},
     mode::TrainMode,
     nn::LuxCore.AbstractLuxLayer,
-    st::Ref,
+    st::Ref{<:NamedTuple},
     ϵ::AbstractMatrix{T},
 ) where {T <: AbstractFloat}
     n_aug_model = n_augments_model(icnf, mode)
@@ -495,7 +495,7 @@ function augmented_f(
     icnf::ICNF{T, <:DIJacVecMatrixMode, true},
     mode::TrainMode,
     nn::LuxCore.AbstractLuxLayer,
-    st::Ref,
+    st::Ref{<:NamedTuple},
     ϵ::AbstractMatrix{T},
 ) where {T <: AbstractFloat}
     n_aug_model = n_augments_model(icnf, mode)
@@ -518,7 +518,7 @@ function augmented_f(
     icnf::ICNF{T, <:LuxVecJacMatrixMode, false},
     mode::TrainMode,
     nn::LuxCore.AbstractLuxLayer,
-    st::Ref,
+    st::Ref{<:NamedTuple},
     ϵ::AbstractMatrix{T},
 ) where {T <: AbstractFloat}
     n_aug_model = n_augments_model(icnf, mode)
@@ -541,7 +541,7 @@ function augmented_f(
     icnf::ICNF{T, <:LuxVecJacMatrixMode, true},
     mode::TrainMode,
     nn::LuxCore.AbstractLuxLayer,
-    st::Ref,
+    st::Ref{<:NamedTuple},
     ϵ::AbstractMatrix{T},
 ) where {T <: AbstractFloat}
     n_aug_model = n_augments_model(icnf, mode)
@@ -564,7 +564,7 @@ function augmented_f(
     icnf::ICNF{T, <:LuxJacVecMatrixMode, false},
     mode::TrainMode,
     nn::LuxCore.AbstractLuxLayer,
-    st::Ref,
+    st::Ref{<:NamedTuple},
     ϵ::AbstractMatrix{T},
 ) where {T <: AbstractFloat}
     n_aug_model = n_augments_model(icnf, mode)
@@ -587,7 +587,7 @@ function augmented_f(
     icnf::ICNF{T, <:LuxJacVecMatrixMode, true},
     mode::TrainMode,
     nn::LuxCore.AbstractLuxLayer,
-    st::Ref,
+    st::Ref{<:NamedTuple},
     ϵ::AbstractMatrix{T},
 ) where {T <: AbstractFloat}
     n_aug_model = n_augments_model(icnf, mode)
@@ -608,7 +608,7 @@ function loss(
     mode::Mode,
     xs::AbstractVector{<:Real},
     ps::Any,
-    st::Ref,
+    st::Ref{<:NamedTuple},
 )
     logp̂x, (Ė, ṅ, Ȧ) = inference(icnf, mode, xs, ps, st)
     return -logp̂x + icnf.λ₁ * Ė + icnf.λ₂ * ṅ + icnf.λ₃ * Ȧ
@@ -620,7 +620,7 @@ function loss(
     xs::AbstractVector{<:Real},
     ys::AbstractVector{<:Real},
     ps::Any,
-    st::Ref,
+    st::Ref{<:NamedTuple},
 )
     logp̂x, (Ė, ṅ, Ȧ) = inference(icnf, mode, xs, ys, ps, st)
     return -logp̂x + icnf.λ₁ * Ė + icnf.λ₂ * ṅ + icnf.λ₃ * Ȧ
@@ -631,7 +631,7 @@ function loss(
     mode::Mode,
     xs::AbstractMatrix{<:Real},
     ps::Any,
-    st::Ref,
+    st::Ref{<:NamedTuple},
 )
     logp̂x, (Ė, ṅ, Ȧ) = inference(icnf, mode, xs, ps, st)
     return Statistics.mean(-logp̂x + icnf.λ₁ * Ė + icnf.λ₂ * ṅ + icnf.λ₃ * Ȧ)
@@ -643,7 +643,7 @@ function loss(
     xs::AbstractMatrix{<:Real},
     ys::AbstractMatrix{<:Real},
     ps::Any,
-    st::Ref,
+    st::Ref{<:NamedTuple},
 )
     logp̂x, (Ė, ṅ, Ȧ) = inference(icnf, mode, xs, ys, ps, st)
     return Statistics.mean(-logp̂x + icnf.λ₁ * Ė + icnf.λ₂ * ṅ + icnf.λ₃ * Ȧ)

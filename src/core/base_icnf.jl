@@ -63,7 +63,7 @@ function make_ode_func(
     icnf::AbstractICNF{T},
     mode::Mode,
     nn::LuxCore.AbstractLuxLayer,
-    st::Ref,
+    st::Ref{<:NamedTuple},
     ϵ::AbstractVecOrMat{T},
 ) where {T <: AbstractFloat}
     function ode_func(u::Any, p::Any, t::Any)
@@ -198,7 +198,7 @@ function inference_prob(
     mode::Mode,
     xs::AbstractVector{<:Real},
     ps::Any,
-    st::Ref,
+    st::Ref{<:NamedTuple},
 ) where {T <: AbstractFloat, INPLACE}
     n_aug_model = n_augments_model(icnf, mode)
     n_aug_input = n_augments_input(icnf)
@@ -224,7 +224,7 @@ function inference_prob(
     xs::AbstractVector{<:Real},
     ys::AbstractVector{<:Real},
     ps::Any,
-    st::Ref,
+    st::Ref{<:NamedTuple},
 ) where {T <: AbstractFloat, INPLACE}
     n_aug_model = n_augments_model(icnf, mode)
     n_aug_input = n_augments_input(icnf)
@@ -249,7 +249,7 @@ function inference_prob(
     mode::Mode,
     xs::AbstractMatrix{<:Real},
     ps::Any,
-    st::Ref,
+    st::Ref{<:NamedTuple},
 ) where {T <: AbstractFloat, INPLACE}
     n_aug_model = n_augments_model(icnf, mode)
     n_aug_input = n_augments_input(icnf)
@@ -275,7 +275,7 @@ function inference_prob(
     xs::AbstractMatrix{<:Real},
     ys::AbstractMatrix{<:Real},
     ps::Any,
-    st::Ref,
+    st::Ref{<:NamedTuple},
 ) where {T <: AbstractFloat, INPLACE}
     n_aug_model = n_augments_model(icnf, mode)
     n_aug_input = n_augments_input(icnf)
@@ -299,7 +299,7 @@ function generate_prob(
     icnf::AbstractICNF{T, <:VectorMode, INPLACE, false},
     mode::Mode,
     ps::Any,
-    st::Ref,
+    st::Ref{<:NamedTuple},
 ) where {T <: AbstractFloat, INPLACE}
     n_aug_model = n_augments_model(icnf, mode)
     n_aug_input = n_augments_input(icnf)
@@ -326,7 +326,7 @@ function generate_prob(
     mode::Mode,
     ys::AbstractVector{<:Real},
     ps::Any,
-    st::Ref,
+    st::Ref{<:NamedTuple},
 ) where {T <: AbstractFloat, INPLACE}
     n_aug_model = n_augments_model(icnf, mode)
     n_aug_input = n_augments_input(icnf)
@@ -352,7 +352,7 @@ function generate_prob(
     icnf::AbstractICNF{T, <:MatrixMode, INPLACE, false},
     mode::Mode,
     ps::Any,
-    st::Ref,
+    st::Ref{<:NamedTuple},
     n::Int,
 ) where {T <: AbstractFloat, INPLACE}
     n_aug_model = n_augments_model(icnf, mode)
@@ -380,7 +380,7 @@ function generate_prob(
     mode::Mode,
     ys::AbstractMatrix{<:Real},
     ps::Any,
-    st::Ref,
+    st::Ref{<:NamedTuple},
     n::Int,
 ) where {T <: AbstractFloat, INPLACE}
     n_aug_model = n_augments_model(icnf, mode)
@@ -408,7 +408,7 @@ function inference(
     mode::Mode,
     xs::AbstractVecOrMat{<:Real},
     ps::Any,
-    st::Ref,
+    st::Ref{<:NamedTuple},
 )
     return inference_sol(icnf, mode, inference_prob(icnf, mode, xs, ps, st))
 end
@@ -419,7 +419,7 @@ function inference(
     xs::AbstractVecOrMat{<:Real},
     ys::AbstractVecOrMat{<:Real},
     ps::Any,
-    st::Ref,
+    st::Ref{<:NamedTuple},
 )
     return inference_sol(icnf, mode, inference_prob(icnf, mode, xs, ys, ps, st))
 end
@@ -428,7 +428,7 @@ function generate(
     icnf::AbstractICNF{<:AbstractFloat, <:VectorMode},
     mode::Mode,
     ps::Any,
-    st::Ref,
+    st::Ref{<:NamedTuple},
 )
     return generate_sol(icnf, mode, generate_prob(icnf, mode, ps, st))
 end
@@ -438,7 +438,7 @@ function generate(
     mode::Mode,
     ys::AbstractVector{<:Real},
     ps::Any,
-    st::Ref,
+    st::Ref{<:NamedTuple},
 )
     return generate_sol(icnf, mode, generate_prob(icnf, mode, ys, ps, st))
 end
@@ -447,7 +447,7 @@ function generate(
     icnf::AbstractICNF{<:AbstractFloat, <:MatrixMode},
     mode::Mode,
     ps::Any,
-    st::Ref,
+    st::Ref{<:NamedTuple},
     n::Int,
 )
     return generate_sol(icnf, mode, generate_prob(icnf, mode, ps, st, n))
@@ -458,7 +458,7 @@ function generate(
     mode::Mode,
     ys::AbstractMatrix{<:Real},
     ps::Any,
-    st::Ref,
+    st::Ref{<:NamedTuple},
     n::Int,
 )
     return generate_sol(icnf, mode, generate_prob(icnf, mode, ys, ps, st, n))
@@ -469,7 +469,7 @@ function loss(
     mode::Mode,
     xs::AbstractVector{<:Real},
     ps::Any,
-    st::Ref,
+    st::Ref{<:NamedTuple},
 )
     return -first(inference(icnf, mode, xs, ps, st))
 end
@@ -480,7 +480,7 @@ function loss(
     xs::AbstractVector{<:Real},
     ys::AbstractVector{<:Real},
     ps::Any,
-    st::Ref,
+    st::Ref{<:NamedTuple},
 )
     return -first(inference(icnf, mode, xs, ys, ps, st))
 end
@@ -490,7 +490,7 @@ function loss(
     mode::Mode,
     xs::AbstractMatrix{<:Real},
     ps::Any,
-    st::Ref,
+    st::Ref{<:NamedTuple},
 )
     return -Statistics.mean(first(inference(icnf, mode, xs, ps, st)))
 end
@@ -501,7 +501,7 @@ function loss(
     xs::AbstractMatrix{<:Real},
     ys::AbstractMatrix{<:Real},
     ps::Any,
-    st::Ref,
+    st::Ref{<:NamedTuple},
 )
     return -Statistics.mean(first(inference(icnf, mode, xs, ys, ps, st)))
 end
