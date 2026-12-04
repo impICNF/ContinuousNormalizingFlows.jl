@@ -125,7 +125,7 @@ function ICNF(;
     )
 end
 
-function n_augments(::ICNF, ::Mode)
+function n_augments_model(::ICNF, ::Mode)
     return 2
 end
 
@@ -245,10 +245,10 @@ function augmented_f(
     st::NamedTuple,
     ϵ::AbstractVector{T},
 ) where {T <: AbstractFloat}
-    n_aug = n_augments(icnf, mode)
+    n_aug_model = n_augments_model(icnf, mode)
     nn = add_time_nn(icnf, nn, t)
     snn = LuxCore.StatefulLuxLayer{true}(nn, p, st)
-    z = u[begin:(end - n_aug - 1)]
+    z = u[begin:(end - n_aug_model - 1)]
     ż, J = icnf_jacobian(icnf, mode, snn, z)
     l̇ = -LinearAlgebra.tr(J)
     Ė = reg_z(icnf, mode, ż)
@@ -267,15 +267,15 @@ function augmented_f(
     st::NamedTuple,
     ϵ::AbstractVector{T},
 ) where {T <: AbstractFloat}
-    n_aug = n_augments(icnf, mode)
+    n_aug_model = n_augments_model(icnf, mode)
     nn = add_time_nn(icnf, nn, t)
     snn = LuxCore.StatefulLuxLayer{true}(nn, p, st)
-    z = u[begin:(end - n_aug - 1)]
+    z = u[begin:(end - n_aug_model - 1)]
     ż, J = icnf_jacobian(icnf, mode, snn, z)
-    du[begin:(end - n_aug - 1)] .= ż
-    du[(end - n_aug)] = -LinearAlgebra.tr(J)
-    du[(end - n_aug + 1)] = reg_z(icnf, mode, ż)
-    du[(end - n_aug + 2)] = reg_j(icnf, mode, ż)
+    du[begin:(end - n_aug_model - 1)] .= ż
+    du[(end - n_aug_model)] = -LinearAlgebra.tr(J)
+    du[(end - n_aug_model + 1)] = reg_z(icnf, mode, ż)
+    du[(end - n_aug_model + 2)] = reg_j(icnf, mode, ż)
     return nothing
 end
 
@@ -289,10 +289,10 @@ function augmented_f(
     st::NamedTuple,
     ϵ::AbstractMatrix{T},
 ) where {T <: AbstractFloat}
-    n_aug = n_augments(icnf, mode)
+    n_aug_model = n_augments_model(icnf, mode)
     nn = add_time_nn(icnf, nn, t)
     snn = LuxCore.StatefulLuxLayer{true}(nn, p, st)
-    z = u[begin:(end - n_aug - 1), :]
+    z = u[begin:(end - n_aug_model - 1), :]
     ż, J = icnf_jacobian(icnf, mode, snn, z)
     l̇ = -permutedims(LinearAlgebra.tr.(eachslice(J; dims = 3)))
     Ė = permutedims(reg_z(icnf, mode, ż))
@@ -311,15 +311,15 @@ function augmented_f(
     st::NamedTuple,
     ϵ::AbstractMatrix{T},
 ) where {T <: AbstractFloat}
-    n_aug = n_augments(icnf, mode)
+    n_aug_model = n_augments_model(icnf, mode)
     nn = add_time_nn(icnf, nn, t)
     snn = LuxCore.StatefulLuxLayer{true}(nn, p, st)
-    z = u[begin:(end - n_aug - 1), :]
+    z = u[begin:(end - n_aug_model - 1), :]
     ż, J = icnf_jacobian(icnf, mode, snn, z)
-    du[begin:(end - n_aug - 1), :] .= ż
-    du[(end - n_aug), :] .= -(LinearAlgebra.tr.(eachslice(J; dims = 3)))
-    du[(end - n_aug + 1), :] .= reg_z(icnf, mode, ż)
-    du[(end - n_aug + 2), :] .= reg_j(icnf, mode, ż)
+    du[begin:(end - n_aug_model - 1), :] .= ż
+    du[(end - n_aug_model), :] .= -(LinearAlgebra.tr.(eachslice(J; dims = 3)))
+    du[(end - n_aug_model + 1), :] .= reg_z(icnf, mode, ż)
+    du[(end - n_aug_model + 2), :] .= reg_j(icnf, mode, ż)
     return nothing
 end
 
@@ -333,10 +333,10 @@ function augmented_f(
     st::NamedTuple,
     ϵ::AbstractVector{T},
 ) where {T <: AbstractFloat}
-    n_aug = n_augments(icnf, mode)
+    n_aug_model = n_augments_model(icnf, mode)
     nn = add_time_nn(icnf, nn, t)
     snn = LuxCore.StatefulLuxLayer{true}(nn, p, st)
-    z = u[begin:(end - n_aug - 1)]
+    z = u[begin:(end - n_aug_model - 1)]
     ż, ϵJ = icnf_jacobian(icnf, mode, snn, z, ϵ)
     l̇ = -LinearAlgebra.dot(ϵJ, ϵ)
     Ė = reg_z(icnf, mode, ż)
@@ -355,15 +355,15 @@ function augmented_f(
     st::NamedTuple,
     ϵ::AbstractVector{T},
 ) where {T <: AbstractFloat}
-    n_aug = n_augments(icnf, mode)
+    n_aug_model = n_augments_model(icnf, mode)
     nn = add_time_nn(icnf, nn, t)
     snn = LuxCore.StatefulLuxLayer{true}(nn, p, st)
-    z = u[begin:(end - n_aug - 1)]
+    z = u[begin:(end - n_aug_model - 1)]
     ż, ϵJ = icnf_jacobian(icnf, mode, snn, z, ϵ)
-    du[begin:(end - n_aug - 1)] .= ż
-    du[(end - n_aug)] = -LinearAlgebra.dot(ϵJ, ϵ)
-    du[(end - n_aug + 1)] = reg_z(icnf, mode, ż)
-    du[(end - n_aug + 2)] = reg_j(icnf, mode, ϵJ)
+    du[begin:(end - n_aug_model - 1)] .= ż
+    du[(end - n_aug_model)] = -LinearAlgebra.dot(ϵJ, ϵ)
+    du[(end - n_aug_model + 1)] = reg_z(icnf, mode, ż)
+    du[(end - n_aug_model + 2)] = reg_j(icnf, mode, ϵJ)
     return nothing
 end
 
@@ -377,10 +377,10 @@ function augmented_f(
     st::NamedTuple,
     ϵ::AbstractVector{T},
 ) where {T <: AbstractFloat}
-    n_aug = n_augments(icnf, mode)
+    n_aug_model = n_augments_model(icnf, mode)
     nn = add_time_nn(icnf, nn, t)
     snn = LuxCore.StatefulLuxLayer{true}(nn, p, st)
-    z = u[begin:(end - n_aug - 1)]
+    z = u[begin:(end - n_aug_model - 1)]
     ż, Jϵ = icnf_jacobian(icnf, mode, snn, z, ϵ)
     l̇ = -LinearAlgebra.dot(ϵ, Jϵ)
     Ė = reg_z(icnf, mode, ż)
@@ -399,15 +399,15 @@ function augmented_f(
     st::NamedTuple,
     ϵ::AbstractVector{T},
 ) where {T <: AbstractFloat}
-    n_aug = n_augments(icnf, mode)
+    n_aug_model = n_augments_model(icnf, mode)
     nn = add_time_nn(icnf, nn, t)
     snn = LuxCore.StatefulLuxLayer{true}(nn, p, st)
-    z = u[begin:(end - n_aug - 1)]
+    z = u[begin:(end - n_aug_model - 1)]
     ż, Jϵ = icnf_jacobian(icnf, mode, snn, z, ϵ)
-    du[begin:(end - n_aug - 1)] .= ż
-    du[(end - n_aug)] = -LinearAlgebra.dot(ϵ, Jϵ)
-    du[(end - n_aug + 1)] = reg_z(icnf, mode, ż)
-    du[(end - n_aug + 2)] = reg_j(icnf, mode, Jϵ)
+    du[begin:(end - n_aug_model - 1)] .= ż
+    du[(end - n_aug_model)] = -LinearAlgebra.dot(ϵ, Jϵ)
+    du[(end - n_aug_model + 1)] = reg_z(icnf, mode, ż)
+    du[(end - n_aug_model + 2)] = reg_j(icnf, mode, Jϵ)
     return nothing
 end
 
@@ -421,10 +421,10 @@ function augmented_f(
     st::NamedTuple,
     ϵ::AbstractMatrix{T},
 ) where {T <: AbstractFloat}
-    n_aug = n_augments(icnf, mode)
+    n_aug_model = n_augments_model(icnf, mode)
     nn = add_time_nn(icnf, nn, t)
     snn = LuxCore.StatefulLuxLayer{true}(nn, p, st)
-    z = u[begin:(end - n_aug - 1), :]
+    z = u[begin:(end - n_aug_model - 1), :]
     ż, ϵJ = icnf_jacobian(icnf, mode, snn, z, ϵ)
     l̇ = -sum(ϵJ .* ϵ; dims = 1)
     Ė = permutedims(reg_z(icnf, mode, ż))
@@ -443,15 +443,15 @@ function augmented_f(
     st::NamedTuple,
     ϵ::AbstractMatrix{T},
 ) where {T <: AbstractFloat}
-    n_aug = n_augments(icnf, mode)
+    n_aug_model = n_augments_model(icnf, mode)
     nn = add_time_nn(icnf, nn, t)
     snn = LuxCore.StatefulLuxLayer{true}(nn, p, st)
-    z = u[begin:(end - n_aug - 1), :]
+    z = u[begin:(end - n_aug_model - 1), :]
     ż, ϵJ = icnf_jacobian(icnf, mode, snn, z, ϵ)
-    du[begin:(end - n_aug - 1), :] .= ż
-    du[(end - n_aug), :] .= -vec(sum(ϵJ .* ϵ; dims = 1))
-    du[(end - n_aug + 1), :] .= reg_z(icnf, mode, ż)
-    du[(end - n_aug + 2), :] .= reg_j(icnf, mode, ϵJ)
+    du[begin:(end - n_aug_model - 1), :] .= ż
+    du[(end - n_aug_model), :] .= -vec(sum(ϵJ .* ϵ; dims = 1))
+    du[(end - n_aug_model + 1), :] .= reg_z(icnf, mode, ż)
+    du[(end - n_aug_model + 2), :] .= reg_j(icnf, mode, ϵJ)
     return nothing
 end
 
@@ -465,10 +465,10 @@ function augmented_f(
     st::NamedTuple,
     ϵ::AbstractMatrix{T},
 ) where {T <: AbstractFloat}
-    n_aug = n_augments(icnf, mode)
+    n_aug_model = n_augments_model(icnf, mode)
     nn = add_time_nn(icnf, nn, t)
     snn = LuxCore.StatefulLuxLayer{true}(nn, p, st)
-    z = u[begin:(end - n_aug - 1), :]
+    z = u[begin:(end - n_aug_model - 1), :]
     ż, Jϵ = icnf_jacobian(icnf, mode, snn, z, ϵ)
     l̇ = -sum(ϵ .* Jϵ; dims = 1)
     Ė = permutedims(reg_z(icnf, mode, ż))
@@ -487,15 +487,15 @@ function augmented_f(
     st::NamedTuple,
     ϵ::AbstractMatrix{T},
 ) where {T <: AbstractFloat}
-    n_aug = n_augments(icnf, mode)
+    n_aug_model = n_augments_model(icnf, mode)
     nn = add_time_nn(icnf, nn, t)
     snn = LuxCore.StatefulLuxLayer{true}(nn, p, st)
-    z = u[begin:(end - n_aug - 1), :]
+    z = u[begin:(end - n_aug_model - 1), :]
     ż, Jϵ = icnf_jacobian(icnf, mode, snn, z, ϵ)
-    du[begin:(end - n_aug - 1), :] .= ż
-    du[(end - n_aug), :] .= -vec(sum(ϵ .* Jϵ; dims = 1))
-    du[(end - n_aug + 1), :] .= reg_z(icnf, mode, ż)
-    du[(end - n_aug + 2), :] .= reg_j(icnf, mode, Jϵ)
+    du[begin:(end - n_aug_model - 1), :] .= ż
+    du[(end - n_aug_model), :] .= -vec(sum(ϵ .* Jϵ; dims = 1))
+    du[(end - n_aug_model + 1), :] .= reg_z(icnf, mode, ż)
+    du[(end - n_aug_model + 2), :] .= reg_j(icnf, mode, Jϵ)
     return nothing
 end
 
@@ -509,10 +509,10 @@ function augmented_f(
     st::NamedTuple,
     ϵ::AbstractMatrix{T},
 ) where {T <: AbstractFloat}
-    n_aug = n_augments(icnf, mode)
+    n_aug_model = n_augments_model(icnf, mode)
     nn = add_time_nn(icnf, nn, t)
     snn = LuxCore.StatefulLuxLayer{true}(nn, p, st)
-    z = u[begin:(end - n_aug - 1), :]
+    z = u[begin:(end - n_aug_model - 1), :]
     ż, ϵJ = icnf_jacobian(icnf, mode, snn, z, ϵ)
     l̇ = -sum(ϵJ .* ϵ; dims = 1)
     Ė = permutedims(reg_z(icnf, mode, ż))
@@ -531,15 +531,15 @@ function augmented_f(
     st::NamedTuple,
     ϵ::AbstractMatrix{T},
 ) where {T <: AbstractFloat}
-    n_aug = n_augments(icnf, mode)
+    n_aug_model = n_augments_model(icnf, mode)
     nn = add_time_nn(icnf, nn, t)
     snn = LuxCore.StatefulLuxLayer{true}(nn, p, st)
-    z = u[begin:(end - n_aug - 1), :]
+    z = u[begin:(end - n_aug_model - 1), :]
     ż, ϵJ = icnf_jacobian(icnf, mode, snn, z, ϵ)
-    du[begin:(end - n_aug - 1), :] .= ż
-    du[(end - n_aug), :] .= -vec(sum(ϵJ .* ϵ; dims = 1))
-    du[(end - n_aug + 1), :] .= reg_z(icnf, mode, ż)
-    du[(end - n_aug + 2), :] .= reg_j(icnf, mode, ϵJ)
+    du[begin:(end - n_aug_model - 1), :] .= ż
+    du[(end - n_aug_model), :] .= -vec(sum(ϵJ .* ϵ; dims = 1))
+    du[(end - n_aug_model + 1), :] .= reg_z(icnf, mode, ż)
+    du[(end - n_aug_model + 2), :] .= reg_j(icnf, mode, ϵJ)
     return nothing
 end
 
@@ -553,10 +553,10 @@ function augmented_f(
     st::NamedTuple,
     ϵ::AbstractMatrix{T},
 ) where {T <: AbstractFloat}
-    n_aug = n_augments(icnf, mode)
+    n_aug_model = n_augments_model(icnf, mode)
     nn = add_time_nn(icnf, nn, t)
     snn = LuxCore.StatefulLuxLayer{true}(nn, p, st)
-    z = u[begin:(end - n_aug - 1), :]
+    z = u[begin:(end - n_aug_model - 1), :]
     ż, Jϵ = icnf_jacobian(icnf, mode, snn, z, ϵ)
     l̇ = -sum(ϵ .* Jϵ; dims = 1)
     Ė = permutedims(reg_z(icnf, mode, ż))
@@ -575,15 +575,15 @@ function augmented_f(
     st::NamedTuple,
     ϵ::AbstractMatrix{T},
 ) where {T <: AbstractFloat}
-    n_aug = n_augments(icnf, mode)
+    n_aug_model = n_augments_model(icnf, mode)
     nn = add_time_nn(icnf, nn, t)
     snn = LuxCore.StatefulLuxLayer{true}(nn, p, st)
-    z = u[begin:(end - n_aug - 1), :]
+    z = u[begin:(end - n_aug_model - 1), :]
     ż, Jϵ = icnf_jacobian(icnf, mode, snn, z, ϵ)
-    du[begin:(end - n_aug - 1), :] .= ż
-    du[(end - n_aug), :] .= -vec(sum(ϵ .* Jϵ; dims = 1))
-    du[(end - n_aug + 1), :] .= reg_z(icnf, mode, ż)
-    du[(end - n_aug + 2), :] .= reg_j(icnf, mode, Jϵ)
+    du[begin:(end - n_aug_model - 1), :] .= ż
+    du[(end - n_aug_model), :] .= -vec(sum(ϵ .* Jϵ; dims = 1))
+    du[(end - n_aug_model + 1), :] .= reg_z(icnf, mode, ż)
+    du[(end - n_aug_model + 2), :] .= reg_j(icnf, mode, Jϵ)
     return nothing
 end
 
