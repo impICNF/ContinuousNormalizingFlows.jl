@@ -253,7 +253,7 @@ function augmented_f(
     l̇ = -LinearAlgebra.tr(J)
     Ė = reg_z(icnf, mode, ż)
     ṅ = reg_j(icnf, mode, ż)
-    @assert st[] == LuxCore.get_state(snn)
+    @assert st[] == LuxCore.StatefulLuxLayerImpl.get_state(snn)
     return vcat(ż, l̇, Ė, ṅ)
 end
 
@@ -277,7 +277,7 @@ function augmented_f(
     du[(end - n_aug_model)] = -LinearAlgebra.tr(J)
     du[(end - n_aug_model + 1)] = reg_z(icnf, mode, ż)
     du[(end - n_aug_model + 2)] = reg_j(icnf, mode, ż)
-    st[] = LuxCore.get_state(snn)
+    st[] = LuxCore.StatefulLuxLayerImpl.get_state(snn)
     return nothing
 end
 
@@ -299,7 +299,7 @@ function augmented_f(
     l̇ = -permutedims(LinearAlgebra.tr.(eachslice(J; dims = 3)))
     Ė = permutedims(reg_z(icnf, mode, ż))
     ṅ = permutedims(reg_j(icnf, mode, ż))
-    @assert st[] == LuxCore.get_state(snn)
+    @assert st[] == LuxCore.StatefulLuxLayerImpl.get_state(snn)
     return vcat(ż, l̇, Ė, ṅ)
 end
 
@@ -323,7 +323,7 @@ function augmented_f(
     du[(end - n_aug_model), :] .= -(LinearAlgebra.tr.(eachslice(J; dims = 3)))
     du[(end - n_aug_model + 1), :] .= reg_z(icnf, mode, ż)
     du[(end - n_aug_model + 2), :] .= reg_j(icnf, mode, ż)
-    st[] = LuxCore.get_state(snn)
+    st[] = LuxCore.StatefulLuxLayerImpl.get_state(snn)
     return nothing
 end
 
@@ -345,7 +345,7 @@ function augmented_f(
     l̇ = -LinearAlgebra.dot(ϵJ, ϵ)
     Ė = reg_z(icnf, mode, ż)
     ṅ = reg_j(icnf, mode, ϵJ)
-    @assert st[] == LuxCore.get_state(snn)
+    @assert st[] == LuxCore.StatefulLuxLayerImpl.get_state(snn)
     return vcat(ż, l̇, Ė, ṅ)
 end
 
@@ -369,7 +369,7 @@ function augmented_f(
     du[(end - n_aug_model)] = -LinearAlgebra.dot(ϵJ, ϵ)
     du[(end - n_aug_model + 1)] = reg_z(icnf, mode, ż)
     du[(end - n_aug_model + 2)] = reg_j(icnf, mode, ϵJ)
-    st[] = LuxCore.get_state(snn)
+    st[] = LuxCore.StatefulLuxLayerImpl.get_state(snn)
     return nothing
 end
 
@@ -391,7 +391,7 @@ function augmented_f(
     l̇ = -LinearAlgebra.dot(ϵ, Jϵ)
     Ė = reg_z(icnf, mode, ż)
     ṅ = reg_j(icnf, mode, Jϵ)
-    @assert st[] == LuxCore.get_state(snn)
+    @assert st[] == LuxCore.StatefulLuxLayerImpl.get_state(snn)
     return vcat(ż, l̇, Ė, ṅ)
 end
 
@@ -415,7 +415,7 @@ function augmented_f(
     du[(end - n_aug_model)] = -LinearAlgebra.dot(ϵ, Jϵ)
     du[(end - n_aug_model + 1)] = reg_z(icnf, mode, ż)
     du[(end - n_aug_model + 2)] = reg_j(icnf, mode, Jϵ)
-    st[] = LuxCore.get_state(snn)
+    st[] = LuxCore.StatefulLuxLayerImpl.get_state(snn)
     return nothing
 end
 
@@ -437,7 +437,7 @@ function augmented_f(
     l̇ = -sum(ϵJ .* ϵ; dims = 1)
     Ė = permutedims(reg_z(icnf, mode, ż))
     ṅ = permutedims(reg_j(icnf, mode, ϵJ))
-    @assert st[] == LuxCore.get_state(snn)
+    @assert st[] == LuxCore.StatefulLuxLayerImpl.get_state(snn)
     return vcat(ż, l̇, Ė, ṅ)
 end
 
@@ -461,7 +461,7 @@ function augmented_f(
     du[(end - n_aug_model), :] .= -vec(sum(ϵJ .* ϵ; dims = 1))
     du[(end - n_aug_model + 1), :] .= reg_z(icnf, mode, ż)
     du[(end - n_aug_model + 2), :] .= reg_j(icnf, mode, ϵJ)
-    st[] = LuxCore.get_state(snn)
+    st[] = LuxCore.StatefulLuxLayerImpl.get_state(snn)
     return nothing
 end
 
@@ -483,7 +483,7 @@ function augmented_f(
     l̇ = -sum(ϵ .* Jϵ; dims = 1)
     Ė = permutedims(reg_z(icnf, mode, ż))
     ṅ = permutedims(reg_j(icnf, mode, Jϵ))
-    @assert st[] == LuxCore.get_state(snn)
+    @assert st[] == LuxCore.StatefulLuxLayerImpl.get_state(snn)
     return vcat(ż, l̇, Ė, ṅ)
 end
 
@@ -507,7 +507,7 @@ function augmented_f(
     du[(end - n_aug_model), :] .= -vec(sum(ϵ .* Jϵ; dims = 1))
     du[(end - n_aug_model + 1), :] .= reg_z(icnf, mode, ż)
     du[(end - n_aug_model + 2), :] .= reg_j(icnf, mode, Jϵ)
-    st[] = LuxCore.get_state(snn)
+    st[] = LuxCore.StatefulLuxLayerImpl.get_state(snn)
     return nothing
 end
 
@@ -529,7 +529,7 @@ function augmented_f(
     l̇ = -sum(ϵJ .* ϵ; dims = 1)
     Ė = permutedims(reg_z(icnf, mode, ż))
     ṅ = permutedims(reg_j(icnf, mode, ϵJ))
-    @assert st[] == LuxCore.get_state(snn)
+    @assert st[] == LuxCore.StatefulLuxLayerImpl.get_state(snn)
     return vcat(ż, l̇, Ė, ṅ)
 end
 
@@ -553,7 +553,7 @@ function augmented_f(
     du[(end - n_aug_model), :] .= -vec(sum(ϵJ .* ϵ; dims = 1))
     du[(end - n_aug_model + 1), :] .= reg_z(icnf, mode, ż)
     du[(end - n_aug_model + 2), :] .= reg_j(icnf, mode, ϵJ)
-    st[] = LuxCore.get_state(snn)
+    st[] = LuxCore.StatefulLuxLayerImpl.get_state(snn)
     return nothing
 end
 
@@ -575,7 +575,7 @@ function augmented_f(
     l̇ = -sum(ϵ .* Jϵ; dims = 1)
     Ė = permutedims(reg_z(icnf, mode, ż))
     ṅ = permutedims(reg_j(icnf, mode, Jϵ))
-    @assert st[] == LuxCore.get_state(snn)
+    @assert st[] == LuxCore.StatefulLuxLayerImpl.get_state(snn)
     return vcat(ż, l̇, Ė, ṅ)
 end
 
@@ -599,7 +599,7 @@ function augmented_f(
     du[(end - n_aug_model), :] .= -vec(sum(ϵ .* Jϵ; dims = 1))
     du[(end - n_aug_model + 1), :] .= reg_z(icnf, mode, ż)
     du[(end - n_aug_model + 2), :] .= reg_j(icnf, mode, Jϵ)
-    st[] = LuxCore.get_state(snn)
+    st[] = LuxCore.StatefulLuxLayerImpl.get_state(snn)
     return nothing
 end
 
