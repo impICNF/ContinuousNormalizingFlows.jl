@@ -5,7 +5,7 @@ function MLJModelInterface.fitted_params(::MLJICNF, fitresult)
     return (learned_parameters = ps, states = st)
 end
 
-function make_opt_loss(icnf::AbstractICNF, mode::Mode, st::NamedTuple, loss_::Function)
+function make_opt_loss(icnf::AbstractICNF, mode::Mode, st::Ref, loss_::Function)
     function opt_loss(u::Any, (xs,)::Tuple{<:Any})
         return loss_(icnf, mode, xs, u, st)
     end
@@ -46,7 +46,7 @@ function get_logp̂x(
     icnf::AbstractICNF{T, <:VectorMode, INPLACE, false},
     xnew::Any,
     ps::Any,
-    st::NamedTuple,
+    st::Ref,
 ) where {T <: AbstractFloat, INPLACE}
     @warn "to compute by vectors, data should be a vector." maxlog = 1
     return broadcast(
@@ -61,7 +61,7 @@ function get_logp̂x(
     icnf::AbstractICNF{T, <:MatrixMode, INPLACE, false},
     xnew::Any,
     ps::Any,
-    st::NamedTuple,
+    st::Ref,
 ) where {T <: AbstractFloat, INPLACE}
     return first(inference(icnf, TestMode(), xnew, ps, st))
 end
@@ -71,7 +71,7 @@ function get_logp̂x(
     xnew::Any,
     ynew::Any,
     ps::Any,
-    st::NamedTuple,
+    st::Ref,
 ) where {T <: AbstractFloat, INPLACE}
     @warn "to compute by vectors, data should be a vector." maxlog = 1
     return broadcast(
@@ -88,7 +88,7 @@ function get_logp̂x(
     xnew::Any,
     ynew::Any,
     ps::Any,
-    st::NamedTuple,
+    st::Ref,
 ) where {T <: AbstractFloat, INPLACE}
     return first(inference(icnf, TestMode(), xnew, ynew, ps, st))
 end
