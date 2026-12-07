@@ -92,7 +92,7 @@ function reg_z_aug(
 ) where {INPLACE, CONDITIONED, STEER}
     n_aug_input = n_augments_input(icnf)
     z_aug = z[(end - n_aug_input + 1):end]
-    return LinearAlgebra.norm(z_aug)
+    return sum(abs2, z_aug)
 end
 
 function reg_z_aug(
@@ -118,7 +118,7 @@ function reg_z_aug(
 ) where {INPLACE, CONDITIONED, STEER}
     n_aug_input = n_augments_input(icnf)
     z_aug = z[(end - n_aug_input + 1):end, :]
-    return LinearAlgebra.norm.(eachcol(z_aug))
+    return sum(abs2, z_aug; dims = 1)
 end
 
 function reg_z_aug(
@@ -126,7 +126,7 @@ function reg_z_aug(
     ::Mode,
     z::Any,
 ) where {T <: AbstractFloat}
-    zrs_aug = similar(z, size(z, 2))
+    zrs_aug = similar(z, 1, size(z, 2))
     ChainRulesCore.@ignore_derivatives fill!(zrs_aug, zero(T))
     return zrs_aug
 end
@@ -167,7 +167,7 @@ function inference_sol(
     augs = fsol[(end - n_aug_model + 1):end, :]
     logpz = oftype(Δlogp, Distributions.logpdf(icnf.basedist, z))
     logp̂x = logpz - Δlogp
-    Ȧ = permutedims(reg_z_aug(icnf, mode, z))
+    Ȧ = reg_z_aug(icnf, mode, z)
     return (logp̂x, eachrow(vcat(augs, Ȧ)))
 end
 
