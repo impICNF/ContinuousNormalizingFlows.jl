@@ -20,6 +20,7 @@ icnf2 = ContinuousNormalizingFlows.ICNF(; nvariables, inplace = true)
 
 ps, st = LuxCore.setup(icnf.rng, icnf)
 ps = ComponentArrays.ComponentArray(ps)
+st = Ref(st)
 
 function diff_loss_tn(x::Any)
     return ContinuousNormalizingFlows.loss(
