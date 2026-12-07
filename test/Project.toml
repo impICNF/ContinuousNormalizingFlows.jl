@@ -25,7 +25,7 @@ ContinuousNormalizingFlows = {path = ".."}
 ADTypes = "1"
 Aqua = "0.8"
 ComponentArrays = "0.15"
-ContinuousNormalizingFlows = "0.31"
+ContinuousNormalizingFlows = "0.32.0"
 DataFrames = "1"
 DifferentiationInterface = "0.7"
 Distances = "0.10"

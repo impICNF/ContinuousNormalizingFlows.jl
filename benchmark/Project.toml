@@ -16,7 +16,7 @@ ContinuousNormalizingFlows = {path = ".."}
 ADTypes = "1"
 BenchmarkTools = "1"
 ComponentArrays = "0.15"
-ContinuousNormalizingFlows = "0.31"
+ContinuousNormalizingFlows = "0.32.0"
 DifferentiationInterface = "0.7"
 Distributions = "0.25"
 LuxCore = "1"

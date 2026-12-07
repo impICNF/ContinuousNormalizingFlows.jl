@@ -22,7 +22,7 @@ ContinuousNormalizingFlows = {path = ".."}
 [compat]
 ADTypes = "1"
 CairoMakie = "0.15"
-ContinuousNormalizingFlows = "0.31"
+ContinuousNormalizingFlows = "0.32.0"
 DataFrames = "1"
 Distances = "0.10"
 Distributions = "0.25"

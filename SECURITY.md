@@ -4,4 +4,4 @@
 
 | Version | Supported          |
 |:------- |:------------------ |
-| 0.31.2  | :white_check_mark: |
+| 0.32.0  | :white_check_mark: |

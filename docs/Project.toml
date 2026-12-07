@@ -6,6 +6,6 @@ Documenter = "e30172f5-a6a5-5a46-863b-614d45cd2de4"
 ContinuousNormalizingFlows = {path = ".."}
 
 [compat]
-ContinuousNormalizingFlows = "0.31"
+ContinuousNormalizingFlows = "0.32.0"
 Documenter = "1"
 julia = "1.10"
