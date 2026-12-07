@@ -2,10 +2,10 @@
 ContinuousNormalizingFlows = "00b1973d-5b2e-40bf-8604-5c9c1d8f50ac"
 Documenter = "e30172f5-a6a5-5a46-863b-614d45cd2de4"
 
-[sources]
-ContinuousNormalizingFlows = {path = ".."}
+[sources.ContinuousNormalizingFlows]
+path = ".."
 
 [compat]
-ContinuousNormalizingFlows = "0.32.0"
+ContinuousNormalizingFlows = "0.32.0, 0.31"
 Documenter = "1"
 julia = "1.10"
