@@ -12,7 +12,7 @@
 [![Monthly Downloads](https://img.shields.io/badge/dynamic/json?url=https://juliapkgstats.com/api/v1/monthly_downloads/ContinuousNormalizingFlows&query=total_requests&label=Monthly%20Downloads&suffix=/month)](https://juliapkgstats.com/pkg/ContinuousNormalizingFlows)
 [![Total Downloads](https://img.shields.io/badge/dynamic/json?url=https://juliapkgstats.com/api/v1/total_downloads/ContinuousNormalizingFlows&query=total_requests&label=Total%20Downloads)](https://juliapkgstats.com/pkg/ContinuousNormalizingFlows)
 [![Aqua](https://raw.githubusercontent.com/JuliaTesting/Aqua.jl/master/badge.svg)](https://github.com/JuliaTesting/Aqua.jl)
-[![JET](https://img.shields.io/badge/🛩️_tested_with-JET.jl-233f9a)](https://github.com/aviatesk/JET.jl)
+[![JET](https://img.shields.io/badge/%F0%9F%9B%A9%EF%B8%8F_tested_with-JET.jl-233f9a)](https://github.com/aviatesk/JET.jl)
 [![ColPrac: Contributor's Guide on Collaborative Practices for Community Packages](https://img.shields.io/badge/ColPrac-Contributor's%20Guide-blueviolet)](https://github.com/SciML/ColPrac)
 
 Implementations of Infinitesimal Continuous Normalizing Flows Algorithms in Julia
