@@ -7,6 +7,7 @@ on:
       - main
     tags:
       - v*
+  workflow_dispatch:
 jobs:
   run:
     runs-on: ubuntu-latest

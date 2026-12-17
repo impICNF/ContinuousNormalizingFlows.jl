@@ -2,11 +2,7 @@ name: CompatHelper
 on:
   schedule:
     - cron: '20 8 * * *'
-  push:
-    branches:
-      - main
-    tags:
-      - v*
+  workflow_dispatch:
 jobs:
   run:
     runs-on: ubuntu-latest
