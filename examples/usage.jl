@@ -50,7 +50,6 @@ icnf = ICNF(;
     compute_mode = LuxVecJacMatrixMode(AutoZygote()), # process data in batches and use VJP via Zygote
     # compute_mode = LuxJacVecMatrixMode(AutoForwardDiff()), # process data in batches and use JVP via ForwardDiff
     sol_kwargs = (;
-        save_everystep = false,
         maxiters = typemax(Int),
         reltol = 1.0f-4,
         abstol = 1.0f-4,
